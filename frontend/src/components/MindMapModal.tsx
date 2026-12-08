@@ -2,13 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
     X,
     Sparkles,
-    ChevronRight,
     ChevronDown,
     Info,
     ZoomIn,
     ZoomOut,
     RotateCcw,
-    Maximize2,
     Layers,
     Move
 } from 'lucide-react';
@@ -97,7 +95,7 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
 
     // Mouse drag pan handlers
     const handleMouseDown = (e: React.MouseEvent) => {
-        if ((e.target as HTMLElement).closest('.mm-node-card') || 
+        if ((e.target as HTMLElement).closest('.mm-node-card') ||
             (e.target as HTMLElement).closest('.mm-collapse-toggle') ||
             (e.target as HTMLElement).closest('.mm-inspector-drawer') ||
             (e.target as HTMLElement).closest('.mindmap-header')) {
@@ -149,8 +147,8 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
         const childCount = node.children ? node.children.length : 0;
 
         return (
-            <div 
-                key={node.id} 
+            <div
+                key={node.id}
                 className={`mm-tree-branch depth-${depth}`}
                 style={{ '--branch-color': nodeColor } as React.CSSProperties}
             >
@@ -160,18 +158,18 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
                         className={`mm-node-card glass-panel ${isSelected ? 'selected' : ''} depth-card-${depth}`}
                         style={{
                             borderColor: isSelected ? 'var(--primary-light)' : `${nodeColor}50`,
-                            boxShadow: isSelected 
-                                ? `0 0 0 2px ${nodeColor}, 0 8px 24px ${nodeColor}40` 
+                            boxShadow: isSelected
+                                ? `0 0 0 2px ${nodeColor}, 0 8px 24px ${nodeColor}40`
                                 : `0 4px 14px rgba(0,0,0,0.35)`
                         }}
                         onClick={() => setSelectedNode(node)}
                     >
-                        <div 
-                            className="mm-node-dot" 
-                            style={{ 
-                                background: nodeColor, 
-                                boxShadow: `0 0 8px ${nodeColor}` 
-                            }} 
+                        <div
+                            className="mm-node-dot"
+                            style={{
+                                background: nodeColor,
+                                boxShadow: `0 0 8px ${nodeColor}`
+                            }}
                         />
                         <span className="mm-node-label">{node.label}</span>
 
@@ -196,7 +194,7 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
                 {/* Sub-tree branches */}
                 {hasChildren && !isCollapsed && (
                     <div className="mm-children-container">
-                        {node.children!.map((child, cIdx) => 
+                        {node.children!.map((child, cIdx) =>
                             renderNodeTree(child, depth + 1, cIdx, nodeColor)
                         )}
                     </div>
@@ -207,8 +205,8 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
 
     return (
         <div className="modal-backdrop" onClick={onClose}>
-            <div 
-                className="mindmap-modal-card glass-panel animate-slide-up" 
+            <div
+                className="mindmap-modal-card glass-panel animate-slide-up"
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header */}
@@ -232,15 +230,15 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
 
                     <div className="mm-header-controls">
                         <div className="tree-toggle-btns">
-                            <button 
-                                className="btn btn-secondary btn-sm" 
+                            <button
+                                className="btn btn-secondary btn-sm"
                                 onClick={handleExpandAll}
                                 title="Expand All Branches"
                             >
                                 Expand All
                             </button>
-                            <button 
-                                className="btn btn-secondary btn-sm" 
+                            <button
+                                className="btn btn-secondary btn-sm"
                                 onClick={handleCollapseAll}
                                 title="Collapse Sub-branches"
                             >
@@ -249,15 +247,15 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
                         </div>
 
                         <div className="zoom-controls glass-panel">
-                            <button 
-                                onClick={() => setZoom(z => Math.max(0.4, Number((z - 0.1).toFixed(1))))} 
+                            <button
+                                onClick={() => setZoom(z => Math.max(0.4, Number((z - 0.1).toFixed(1))))}
                                 title="Zoom Out"
                             >
                                 <ZoomOut size={15} />
                             </button>
                             <span className="zoom-level">{Math.round(zoom * 100)}%</span>
-                            <button 
-                                onClick={() => setZoom(z => Math.min(1.8, Number((z + 0.1).toFixed(1))))} 
+                            <button
+                                onClick={() => setZoom(z => Math.min(1.8, Number((z + 0.1).toFixed(1))))}
                                 title="Zoom In"
                             >
                                 <ZoomIn size={15} />
@@ -274,7 +272,7 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
                 </div>
 
                 {/* Main Canvas Body */}
-                <div 
+                <div
                     className={`mindmap-body ${isDragging ? 'grabbing' : 'grab'}`}
                     onMouseDown={handleMouseDown}
                     onMouseMove={handleMouseMove}
@@ -293,9 +291,9 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
                             <p>Could not extract a valid concept hierarchy from this document.</p>
                         </div>
                     ) : (
-                        <div 
+                        <div
                             className="mindmap-canvas-viewport"
-                            style={{ 
+                            style={{
                                 transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
                                 transformOrigin: 'top left'
                             }}
@@ -336,8 +334,8 @@ export default function MindMapModal({ docName, data, loading, onClose }: MindMa
                                     <span className="subconcepts-label">Sub-concepts ({selectedNode.children.length}):</span>
                                     <div className="subconcepts-tags">
                                         {selectedNode.children.map(c => (
-                                            <span 
-                                                key={c.id} 
+                                            <span
+                                                key={c.id}
                                                 className="subconcept-chip"
                                                 onClick={() => setSelectedNode(c)}
                                             >
