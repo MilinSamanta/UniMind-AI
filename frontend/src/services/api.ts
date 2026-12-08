@@ -2,7 +2,7 @@ import axios from 'axios';
 import type { AuthTokens, LoginCredentials, RegisterData, User } from '../types';
 
 const api = axios.create({
-    baseURL: '/api',
+    baseURL: import.meta.env.VITE_API_URL || '/api',
     headers: {
         'Content-Type': 'application/json',
     },
@@ -29,7 +29,7 @@ api.interceptors.response.use(
             const refreshToken = localStorage.getItem('refresh_token');
             if (refreshToken) {
                 try {
-                    const { data } = await axios.post('/api/auth/refresh', {
+                    const { data } = await api.post('/auth/refresh', {
                         refresh_token: refreshToken,
                     });
                     localStorage.setItem('access_token', data.access_token);
